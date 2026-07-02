@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 圆桌叙
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================
+                         中文免责声明
+                    （以下内容具有同等法律效力）
+====================================================================
+
+本软件按"原样"提供，不附带任何明示或暗示的保证，包括但不限于
+对适销性、特定用途适用性和非侵权的保证。在任何情况下，作者或
+版权持有人均不对因本软件、或使用本软件或其他方式引起的任何
+索赔、损害或其他责任负责，无论这些责任是基于合同、侵权还是
+其他原因。
+
+特别声明：
+1. 本项目为个人学习与兴趣用途，不构成任何形式的专业建议。
+2. 项目生成的心理分析内容仅供参考，不可替代专业心理咨询或
+   医疗建议。如有心理困扰，请寻求合格专业人士的帮助。
+3. 使用者自行承担使用本软件的一切风险和责任。
+4. 作者不对因使用本软件而产生的任何直接或间接损失承担责任。
+5. 本项目不收集、存储或传输任何用户数据，API 调用由用户
+   自行配置和管理，相关数据安全由用户自行负责。
+
+使用即表示您已阅读并同意上述条款。
+如不同意，请勿使用本软件。

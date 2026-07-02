@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆桌叙</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="topbar">
+  <h1>圆桌叙</h1>
+  <div class="type-row">
+    <button class="type-btn active" onclick="selectType(this,'other')">不限</button>
+    <button class="type-btn" onclick="selectType(this,'lover')">恋人</button>
+    <button class="type-btn" onclick="selectType(this,'friend')">朋友</button>
+    <button class="type-btn" onclick="selectType(this,'family')">家人</button>
+  </div>
+  <button class="history-toggle" id="historyBtn" onclick="toggleHistory()" disabled>记录</button>
+</div>
+
+<div class="char-row" id="charRow">
+  <div class="char-card" id="card-aemeath" data-role="aemeath" data-name="爱弥斯">
+    <div class="char-avatar">&#9734;</div>
+    <div class="char-name">爱弥斯</div>
+    <div class="char-status"></div>
+  </div>
+  <div class="char-card" id="card-freud" data-role="freud" data-name="弗洛伊德">
+    <div class="char-avatar">&#10004;</div>
+    <div class="char-name">弗洛伊德</div>
+    <div class="char-status"></div>
+  </div>
+  <div class="char-card" id="card-adler" data-role="adler" data-name="阿德勒">
+    <div class="char-avatar">&#9651;</div>
+    <div class="char-name">阿德勒</div>
+    <div class="char-status"></div>
+  </div>
+  <div class="char-card" id="card-lacan" data-role="lacan" data-name="拉康">
+    <div class="char-avatar">&#9675;</div>
+    <div class="char-name">拉康</div>
+    <div class="char-status"></div>
+  </div>
+  <div class="char-card" id="card-jung" data-role="jung" data-name="荣格">
+    <div class="char-avatar">&#9681;</div>
+    <div class="char-name">荣格</div>
+    <div class="char-status"></div>
+  </div>
+</div>
+
+<div class="dialogue-area">
+  <div class="current-speaker-label" id="speakerLabel"></div>
+  <div class="dialogue-box" id="dialogueBox">
+    <div class="dialogue-placeholder">
+      写下你的故事<br>五位倾听者会在圆桌旁依次回应
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="input-row">
+    <textarea id="userInput" placeholder="说说让你烦恼的事…" maxlength="2000"></textarea>
+    <button class="submit-btn" id="submitBtn" onclick="startChat()">开始圆桌</button>
+  </div>
+</div>
+
+<div class="history-overlay" id="historyOverlay" onclick="if(event.target===this) toggleHistory()">
+  <div class="history-panel" id="historyPanel">
+    <h3>· 圆桌记录 ·</h3>
+    <div id="historyContent"></div>
+    <button class="history-close" onclick="toggleHistory()">收起</button>
+  </div>
+</div>
+
+<script src="/static/js/particles.js"></script>
+<script src="/static/js/chat.js"></script>
+
+</body>
+</html>

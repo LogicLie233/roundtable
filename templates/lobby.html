@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆桌叙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+.lobby-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;position:relative;z-index:2;text-align:center;padding:20px}
+.lobby-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);animation:orbFloat 12s ease-in-out infinite}
+.lobby-orb.o1{width:450px;height:450px;background:radial-gradient(circle,rgba(180,140,80,.08),transparent 70%);top:-10%;left:-5%}
+.lobby-orb.o2{width:350px;height:350px;background:radial-gradient(circle,rgba(200,170,100,.06),transparent 70%);bottom:-8%;right:-5%;animation-delay:-6s}
+.lobby-orb.o3{width:250px;height:250px;background:radial-gradient(circle,rgba(160,120,60,.05),transparent 70%);bottom:30%;left:5%;animation-delay:-3s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.lobby-badge{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:6px;color:rgba(200,180,140,.35);margin-bottom:28px;font-style:italic}
+.lobby-title{font-family:'Noto Serif SC',serif;font-size:clamp(48px,10vw,96px);font-weight:700;color:var(--amber);letter-spacing:12px;text-shadow:0 0 80px rgba(180,140,80,.2),0 0 160px rgba(180,140,80,.08);margin-bottom:18px;line-height:1.2}
+.lobby-divider{font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(200,180,140,.2);letter-spacing:8px;margin-bottom:22px}
+.lobby-sub{font-size:15px;color:rgba(200,200,210,.45);letter-spacing:4px;line-height:1.8;margin-bottom:48px;font-weight:300}
+.lobby-sub em{font-style:normal;color:rgba(200,180,140,.55)}
+.lobby-btn{font-family:'Noto Serif SC',serif;font-size:15px;letter-spacing:6px;padding:14px 48px;background:rgba(26,26,44,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(180,160,100,.2);border-radius:50px;color:var(--amber);cursor:pointer;transition:all .6s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.lobby-btn::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(200,160,80,.12),transparent 70%);opacity:0;transition:opacity .6s}
+.lobby-btn:hover{background:rgba(32,32,52,.8);border-color:rgba(200,160,80,.35);box-shadow:0 0 40px rgba(180,140,80,.1);transform:translateY(-2px)}
+.lobby-btn:hover::before{opacity:1}
+.lobby-btn:active{transform:translateY(0)}
+.lobby-footer{position:fixed;bottom:28px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(200,180,140,.15);letter-spacing:4px;z-index:2;font-style:italic}
+.lobby-motes{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lobby-mote{position:absolute;width:3px;height:3px;background:var(--amber);border-radius:50%;opacity:0;animation:moteDrift 8s ease-in-out infinite}
+.lobby-mote:nth-child(1){left:15%;top:20%;animation-delay:0s}
+.lobby-mote:nth-child(2){left:75%;top:35%;animation-delay:-2s}
+.lobby-mote:nth-child(3){left:40%;top:65%;animation-delay:-4s}
+.lobby-mote:nth-child(4){left:85%;top:15%;animation-delay:-1s;width:2px;height:2px}
+.lobby-mote:nth-child(5){left:10%;top:70%;animation-delay:-3s;width:2px;height:2px}
+.lobby-mote:nth-child(6){left:55%;top:45%;animation-delay:-5s}
+@keyframes moteDrift{0%,100%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:.6;transform:translateY(-20px) scale(1)}80%{opacity:.3;transform:translateY(-50px) scale(.6)}}
+@media(max-width:600px){.lobby-title{letter-spacing:8px}.lobby-sub{font-size:13px;letter-spacing:2px}.lobby-btn{padding:12px 36px;font-size:14px}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="lobby-motes">
+  <div class="lobby-mote"></div><div class="lobby-mote"></div><div class="lobby-mote"></div>
+  <div class="lobby-mote"></div><div class="lobby-mote"></div><div class="lobby-mote"></div>
+</div>
+<div class="lobby-orb o1"></div>
+<div class="lobby-orb o2"></div>
+<div class="lobby-orb o3"></div>
+<div class="lobby-wrap">
+  <div class="lobby-badge">— where stories gather —</div>
+  <h1 class="lobby-title">圆桌叙</h1>
+  <div class="lobby-divider">—— ◇ ——</div>
+  <p class="lobby-sub">月光洒在圆桌上<br><em>你的故事，总有人听</em></p>
+  <button class="lobby-btn" onclick="enterChapel()">走进圆桌</button>
+</div>
+<div class="lobby-footer">— aemeath awaits —</div>
+<script src="/static/js/particles.js"></script>
+<script>
+function enterChapel(){document.querySelector('.lobby-btn').style.opacity='0';document.querySelector('.lobby-wrap').style.transition='opacity .8s ease';document.querySelector('.lobby-wrap').style.opacity='0';setTimeout(function(){window.location.href='/chat'},800)}
+</script>
+</body>
+</html>
